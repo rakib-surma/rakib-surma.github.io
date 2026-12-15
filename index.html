@@ -55,6 +55,13 @@ li::marker{color:#2d678d}
 .paper{display:grid;place-items:center;min-height:130px;background:#f6f9fb;color:#9bafbe}
 h3{font-size:23px;margin-bottom:8px}
 .entry .muted{font-size:16px}
+.education-list{display:grid;gap:22px}
+.education-item{display:grid;grid-template-columns:185px 1fr;gap:26px;padding-bottom:22px;border-bottom:1px solid #dce5ea}
+.education-item:last-child{padding-bottom:0;border-bottom:0}
+.education-item h3{font-size:21px;margin-bottom:4px}
+.education-item .degree{color:var(--blue);font-weight:600}
+.education-item .period{color:var(--gray);font-size:16px;margin-bottom:7px}
+.education-item p{margin:0}
 #details,#reportBody{padding-top:26px;scroll-margin-top:10px}
 .feature{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;margin:18px 0}
 .plot{min-width:0;background:#f6f9fb;padding:12px;font-size:14px}
@@ -81,6 +88,7 @@ body{font-size:16px;margin-top:14px}
 header p{font-size:16px}
 nav>div{gap:6px 16px}
 .entry{grid-template-columns:140px 1fr;gap:18px}
+.education-item{grid-template-columns:155px 1fr;gap:18px}
 }
 @media(max-width:580px){
 header p{font-size:clamp(12px,3.5vw,16px)}
@@ -105,6 +113,9 @@ h2{font-size:20px}
 .paper{display:none}
 .entry .links{font-size:14px}
 .entry .links>*{padding:0 8px}
+.education-item{grid-template-columns:1fr;gap:7px;padding-bottom:18px}
+.education-item h3{font-size:20px}
+.education-item .period{font-size:15px}
 .plot{padding:7px}
 h3{font-size:21px}
 .tabs button{padding:6px 9px}
@@ -204,7 +215,31 @@ footer{font-size:12px}
 </div>
 
 </section>
-<section id="education"><h2>Education</h2><p class="muted">Details to be added.</p></section>
+<section id="education">
+<h2>Education</h2>
+<div class="education-list">
+<article class="education-item">
+<div><p class="period">May 2026 – Present</p></div>
+<div><h3>North South University</h3><p class="degree">Master of Business Administration (MBA), Business Administration and Management</p><p>I am pursuing an MBA with a focus on business strategy, management, finance, entrepreneurship and organizational leadership.</p></div>
+</article>
+<article class="education-item">
+<div><p class="period">January 2019 – December 2024</p></div>
+<div><h3>Hajee Mohammad Danesh Science and Technology University</h3><p class="degree">B.Sc. in Mechanical Engineering</p><p>I completed my undergraduate studies in mechanical engineering, building practical knowledge in fluid mechanics, heat transfer, renewable energy and structural design through coursework and laboratory experience.</p></div>
+</article>
+<article class="education-item">
+<div><p class="period">January 2016 – December 2018</p></div>
+<div><h3>Bheramara Government College</h3><p class="degree">Higher Secondary School Certificate, Science</p><p>I studied Physics, Chemistry, Biology, Zoology, Botany and Higher Mathematics while completing the Higher Secondary level.</p></div>
+</article>
+<article class="education-item">
+<div><p class="period">January 2010 – December 2015</p></div>
+<div><h3>Bheramara Pilot Government High School</h3><p class="degree">Secondary School Certificate, Science</p><p>I studied Mathematics, Higher Mathematics, Physics, Chemistry, English and Bangla from sixth through tenth grade.</p></div>
+</article>
+<article class="education-item">
+<div><p class="period">January 2004 – December 2009</p></div>
+<div><h3>Paschim Bahirchar 12 Mile Government Primary School</h3><p class="degree">Primary School Certificate</p><p>I completed my primary education in a supportive village school environment, where I developed an early interest in science and mathematics.</p></div>
+</article>
+</div>
+</section>
 <section id="experience"><h2>Experience</h2><p class="muted">Mechanical Design &amp; Simulation Engineer · Bangladesh</p></section>
 <section id="awards"><h2>Awards</h2><p class="muted">Details to be added.</p></section>
 <section id="certifications"><h2>Certifications</h2><p class="muted">Details to be added.</p></section>
