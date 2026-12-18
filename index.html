@@ -19,7 +19,9 @@ button{background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid #bd5b07;outline-offset:3px}
 .sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 header{text-align:center;position:relative;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:42px 0 24px}
-.theme-toggle{position:absolute;top:7px;right:0;border:1px solid var(--line);border-radius:4px;padding:5px 10px;background:var(--surface);font-size:14px}
+.theme-toggle{position:absolute;top:7px;right:0;display:grid;place-items:center;width:38px;height:38px;padding:5px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
+.theme-toggle:hover{background:var(--soft);text-decoration:none}
+.theme-toggle svg{display:block;width:26px;height:26px}
 h1,h2,h3,p,ul{margin:0}
 h1,h2,h3{color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.25}
 h1{font-size:clamp(27px,4vw,42px);letter-spacing:.015em;margin-bottom:10px}
@@ -232,7 +234,16 @@ footer{font-size:12px}
 <a class="skip" href="#about">Skip to profile</a>
 
 <header id="top">
-<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: System. Activate to switch theme.">Theme: <span id="theme-label">System</span></button>
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Theme: System. Activate to switch theme." title="Theme: System">
+<svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<rect x="1" y="1" width="24" height="24" rx="6" stroke="var(--line)"/>
+<path d="M13 3.2v1.5m0 16.6v1.5M3.2 13h1.5m16.6 0h1.5m-17-7 1.1 1.1m11.2 11.2 1.1 1.1m0-13.4-1.1 1.1M7 19l-1.1 1.1"/>
+<path d="M13 8a5 5 0 0 0 0 10z" fill="currentColor" stroke="none"/>
+<path d="M13 8a5 5 0 0 1 0 10z" fill="var(--surface)" stroke="none"/>
+<circle cx="13" cy="13" r="5"/>
+<path d="M13 8v10"/>
+</svg>
+</button>
 <h1>MD RAKIBUL ISLAM ( RAKIB )</h1>
 <p>Mechanical Engineering <b>|</b> Computational Research</p>
 <p>Aerospace Engineering <b>|</b> AI for Engineering</p>
@@ -509,15 +520,14 @@ document.querySelectorAll('[data-year]').forEach(button=>button.onclick=()=>{
 ;(()=>{
  const root=document.documentElement
  const button=$('theme-toggle')
- const label=$('theme-label')
  const meta=document.querySelector('meta[name="theme-color"]')
  const modes=['system','light','dark']
  const systemTheme=window.matchMedia('(prefers-color-scheme: dark)')
  let current=root.dataset.theme||'system'
  function updateTheme(){
    const name=current[0].toUpperCase()+current.slice(1)
-   label.textContent=name
    button.setAttribute('aria-label','Theme: '+name+'. Activate to switch theme.')
+   button.title='Theme: '+name
    meta.content=current==='dark'||(current==='system'&&systemTheme.matches)?'#111a24':'#f9fbfc'
  }
  button.onclick=()=>{
