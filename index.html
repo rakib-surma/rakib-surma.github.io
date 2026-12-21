@@ -74,7 +74,8 @@ li::marker{color:var(--blue)}
 h3{font-size:23px;margin-bottom:8px}
 .entry .muted{font-size:16px}
 .education-list{display:grid;gap:22px}
-.education-item{display:grid;grid-template-columns:185px 1fr;gap:26px;padding-bottom:22px;border-bottom:1px solid var(--card-line)}
+.education-logo{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff;padding:5px;border:1px solid var(--border);border-radius:4px}
+.education-item{display:grid;grid-template-columns:116px 1fr;gap:24px;padding-bottom:22px;border-bottom:1px solid var(--card-line)}
 .education-item:last-child{padding-bottom:0;border-bottom:0}
 .education-item h3{font-size:21px;margin-bottom:4px}
 .education-item .degree{color:var(--blue);font-weight:600}
@@ -151,7 +152,7 @@ body{font-size:16px;margin-top:14px}
 header p{font-size:16px}
 nav>div{gap:6px 16px}
 .entry{grid-template-columns:140px 1fr;gap:18px}
-.education-item{grid-template-columns:155px 1fr;gap:18px}
+.education-item{grid-template-columns:96px 1fr;gap:18px}
 .experience-item{grid-template-columns:90px 1fr;gap:16px}
 .experience-item.iscea-experience{grid-template-columns:130px 1fr}
 .experience-item.disenosys-experience{grid-template-columns:120px 1fr}
@@ -201,7 +202,9 @@ h2{font-size:20px}
 .paper{display:none}
 .entry .links{font-size:14px}
 .entry .links>*{padding:0 8px}
-.education-item{grid-template-columns:1fr;gap:7px;padding-bottom:18px}
+.education-item{display:block;padding-bottom:18px}
+.education-logo{float:left;width:clamp(64px,19vw,86px);padding:3px;margin:0 14px 8px 0}
+.education-item .degree{clear:left}
 .experience-item{grid-template-columns:1fr;gap:10px;padding-bottom:18px}
 .experience-item.iscea-experience{grid-template-columns:1fr}
 .experience-item.disenosys-experience{grid-template-columns:1fr}
@@ -350,24 +353,24 @@ footer{font-size:12px}
 <h2>Education</h2>
 <div class="education-list">
 <article class="education-item">
-<div><p class="period">May 2026 – Present</p></div>
-<div><h3>North South University</h3><p class="degree">Master of Business Administration (MBA), Business Administration and Management</p><p>I am pursuing an MBA with a focus on business strategy, management, finance, entrepreneurship and organizational leadership.</p></div>
+<img class="education-logo" src="assets/nsu.jpg" alt="" loading="lazy">
+<div><p class="period">May 2026 – Present</p><h3>North South University</h3><p class="degree">Master of Business Administration (MBA), Business Administration and Management</p><p>I am pursuing an MBA with a focus on business strategy, management, finance, entrepreneurship and organizational leadership.</p></div>
 </article>
 <article class="education-item">
-<div><p class="period">January 2019 – December 2024</p></div>
-<div><h3>Hajee Mohammad Danesh Science and Technology University</h3><p class="degree">B.Sc. in Mechanical Engineering</p><p>I completed my undergraduate studies in mechanical engineering, building practical knowledge in fluid mechanics, heat transfer, renewable energy and structural design through coursework and laboratory experience.</p></div>
+<img class="education-logo" src="assets/hstu.png" alt="" loading="lazy">
+<div><p class="period">January 2019 – December 2024</p><h3>Hajee Mohammad Danesh Science and Technology University</h3><p class="degree">B.Sc. in Mechanical Engineering</p><p>I completed my undergraduate studies in mechanical engineering, building practical knowledge in fluid mechanics, heat transfer, renewable energy and structural design through coursework and laboratory experience.</p></div>
 </article>
 <article class="education-item">
-<div><p class="period">January 2016 – December 2018</p></div>
-<div><h3>Bheramara Government College</h3><p class="degree">Higher Secondary School Certificate, Science</p><p>I studied Physics, Chemistry, Biology, Zoology, Botany and Higher Mathematics while completing the Higher Secondary level.</p></div>
+<img class="education-logo" src="assets/bheramara-college.jpg" alt="" loading="lazy">
+<div><p class="period">January 2016 – December 2018</p><h3>Bheramara Government College</h3><p class="degree">Higher Secondary School Certificate, Science</p><p>I studied Physics, Chemistry, Biology, Zoology, Botany and Higher Mathematics while completing the Higher Secondary level.</p></div>
 </article>
 <article class="education-item">
-<div><p class="period">January 2010 – December 2015</p></div>
-<div><h3>Bheramara Pilot Government High School</h3><p class="degree">Secondary School Certificate, Science</p><p>I studied Mathematics, Higher Mathematics, Physics, Chemistry, English and Bangla from sixth through tenth grade.</p></div>
+<img class="education-logo" src="assets/bheramara-pilot.jpg" alt="" loading="lazy">
+<div><p class="period">January 2010 – December 2015</p><h3>Bheramara Pilot Government High School</h3><p class="degree">Secondary School Certificate, Science</p><p>I studied Mathematics, Higher Mathematics, Physics, Chemistry, English and Bangla from sixth through tenth grade.</p></div>
 </article>
 <article class="education-item">
-<div><p class="period">January 2004 – December 2009</p></div>
-<div><h3>Paschim Bahirchar 12 Mile Government Primary School</h3><p class="degree">Primary School Certificate</p><p>I completed my primary education in a supportive village school environment, where I developed an early interest in science and mathematics.</p></div>
+<img class="education-logo" src="assets/primary-education.png" alt="" loading="lazy">
+<div><p class="period">January 2004 – December 2009</p><h3>Paschim Bahirchar 12 Mile Government Primary School</h3><p class="degree">Primary School Certificate</p><p>I completed my primary education in a supportive village school environment, where I developed an early interest in science and mathematics.</p></div>
 </article>
 </div>
 </section>
