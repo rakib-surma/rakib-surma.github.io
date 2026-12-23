@@ -138,7 +138,17 @@ h3{font-size:1.64286rem;margin-bottom:8px}
 :is(.education-item,.experience-item)::after{content:"";position:absolute;left:0;top:calc(var(--node) - 7px);width:calc(var(--branch) - 5px);height:14px;background:radial-gradient(circle at 7px center,var(--blue) 5px,var(--page) 5.5px 7px,transparent 7px),linear-gradient(var(--line),var(--line)) right center/85% 2px no-repeat}
 .education-logo,.experience-logo{align-self:start;justify-self:center;display:grid;place-items:center;width:100%;height:calc(2 * var(--node));object-fit:contain}
 .experience-logo img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;max-height:calc(2 * var(--node))}
-.experience-logo img:not([src$=".svg"]){background:white;border-radius:6px;padding:4px}
+.experience-logo img:not([src$=".svg"]){width:auto;max-width:100%;height:auto;max-height:calc(2 * var(--node) - 8px)}
+.d5render-experience img{clip-path:circle(49.7%)}
+.disenosys-experience img,.asme-experience img{clip-path:circle(48.9%)}
+.swugn-experience img{filter:url(#ds-mark)}
+.iscea-experience img{filter:url(#iscea-mark)}
+.keyshot-experience img,.connexion-experience img,.tici-experience img{mix-blend-mode:multiply}
+:root[data-theme=dark]{--mark-invert:1;--mark-blend:screen;--mark-light:invert(1) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root[data-theme=system]{--mark-invert:1;--mark-blend:screen;--mark-light:invert(1) hue-rotate(180deg)}}
+:is(.keyshot-experience,.connexion-experience,.tici-experience) img{filter:invert(var(--mark-invert,0));mix-blend-mode:var(--mark-blend,multiply)}
+.autodesk-experience img{filter:invert(var(--mark-invert,0))}
+.ml-dl-experience img{filter:var(--mark-light,none)}
 .galeolab-experience .experience-logo img{max-width:100%}
 .education-item .education-logo{width:auto;max-width:100%;background:transparent}
 .education-logo[src$="/nsu.jpg"]{clip-path:ellipse(37% 44.9% at 49.9% 50%)}
@@ -346,6 +356,23 @@ footer{font-size:0.85714rem}
 </section>
 <section id="experience">
 <h2>Experience</h2>
+<!-- Separate the lettering from the solid blue backgrounds in the source JPEGs. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<filter id="ds-mark" color-interpolation-filters="sRGB">
+<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.2 0 0 0 -.08" result="letters"/>
+<feFlood flood-color="var(--blue)"/>
+<feComposite in2="letters" operator="in"/>
+</filter>
+<filter id="iscea-mark" color-interpolation-filters="sRGB">
+<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 3 0 -2" result="letters"/>
+<feFlood flood-color="var(--blue)"/>
+<feComposite in2="letters" operator="in" result="wordmark"/>
+<feColorMatrix in="SourceGraphic" values="0 0 0 0 1  0 0 0 0 .83  0 0 0 0 0  0 0 -1.9 1.08 0"/>
+<feComposite in2="wordmark" operator="over"/>
+</filter>
+</defs>
+</svg>
 <div class="experience-list">
 <article class="experience-item galeolab-experience">
 <div class="experience-logo"><img src="assets/galeolab-current.svg" alt="GaleoLab logo"></div>
