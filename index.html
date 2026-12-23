@@ -83,6 +83,10 @@ h2{font-size:1.71429rem;font-weight:700;margin-bottom:16px}
 .profile img,.entry img{display:block;width:100%;height:auto}
 .profile img{aspect-ratio: .89;object-fit:cover;object-position:58% center;border-radius:3px}
 .photo-open{display:block;width:100%;cursor:zoom-in;border-radius:3px}
+@media screen and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :root:not([data-motion=reduce]) .photo-open{transition:transform 200ms ease-out}
+  :root:not([data-motion=reduce]) .photo-open:hover{transform:scale(1.16)}
+}
 .photo-dialog{padding:0;border:0;border-radius:9px;background:var(--surface);color:var(--ink);margin:auto;max-width:calc(100% - 24px);max-height:calc(100% - 24px)}
 .photo-dialog::backdrop{background:rgba(4,12,22,.8)}
 html:has(.photo-dialog[open]){overflow:hidden}
