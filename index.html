@@ -138,9 +138,13 @@ h3{font-size:1.64286rem;margin-bottom:8px}
 :is(.education-item,.experience-item)::after{content:"";position:absolute;left:0;top:calc(var(--node) - 7px);width:calc(var(--branch) - 5px);height:14px;background:radial-gradient(circle at 7px center,var(--blue) 5px,var(--page) 5.5px 7px,transparent 7px),linear-gradient(var(--line),var(--line)) right center/85% 2px no-repeat}
 .education-logo,.experience-logo{align-self:start;justify-self:center;display:grid;place-items:center;width:100%;height:calc(2 * var(--node));object-fit:contain}
 .experience-logo img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;max-height:calc(2 * var(--node))}
-.experience-logo img:not([src$=".svg"]),.education-logo{background:white;border-radius:6px;padding:4px}
+.experience-logo img:not([src$=".svg"]){background:white;border-radius:6px;padding:4px}
 .galeolab-experience .experience-logo img{max-width:100%}
-.education-logo[src$="mist.png"]{background:transparent;padding:0}
+.education-item .education-logo{width:auto;max-width:100%;background:transparent}
+.education-logo[src$="/nsu.jpg"]{clip-path:ellipse(37% 44.9% at 49.9% 50%)}
+.education-logo[src$="/bheramara-college.jpg"]{clip-path:url(#college-outline)}
+.education-logo[src$="/bheramara-pilot.jpg"]{clip-path:url(#school-outline)}
+.education-logo[src$="/primary-education.png"]{clip-path:url(#primary-outline)}
 :root[data-theme=dark] .galeolab-experience img{content:url("assets/galeolab-current-dark.svg")}
 @media(prefers-color-scheme:dark){:root[data-theme=system] .galeolab-experience img{content:url("assets/galeolab-current-dark.svg")}}
 .contact-phone{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
@@ -282,6 +286,30 @@ footer{font-size:0.85714rem}
 </section>
 <section id="education">
 <h2>Education</h2>
+<!-- Clip only the outer margins. Coordinates follow each original logo's canvas. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<clipPath id="school-outline" clipPathUnits="objectBoundingBox" transform="scale(.00147929 .00147493)">
+<path d="M133 41H539V279H632V353C632 517 501 649 336 649S40 517 40 353V279H133Z"/>
+</clipPath>
+<clipPath id="primary-outline" clipPathUnits="objectBoundingBox" transform="scale(.00166667)">
+<path d="M57 570V274A243 243 0 0 1 486 118Q520 103 522 151H516Q514 116 491 124Q542 188 542 274V570Z"/>
+</clipPath>
+<clipPath id="college-outline" clipPathUnits="objectBoundingBox" transform="scale(.00138889)">
+<circle cx="359.5" cy="283" r="236"/>
+<path transform="translate(213 37) scale(1)" d="M0 0L7 15 23 17 11 28 14 44 0 36 -14 44 -11 28 -23 17 -7 15Z"/>
+<path transform="translate(255 17) scale(1)" d="M0 0L7 15 23 17 11 28 14 44 0 36 -14 44 -11 28 -23 17 -7 15Z"/>
+<path transform="translate(310 0) scale(1)" d="M0 0L7 15 23 17 11 28 14 44 0 36 -14 44 -11 28 -23 17 -7 15Z"/>
+<path transform="translate(363 0) scale(0.64)" d="M0 0L7 15 23 17 11 28 14 44 0 36 -14 44 -11 28 -23 17 -7 15Z"/>
+<path transform="translate(410 0) scale(1)" d="M0 0L7 15 23 17 11 28 14 44 0 36 -14 44 -11 28 -23 17 -7 15Z"/>
+<path transform="translate(463 17) scale(1)" d="M0 0L7 15 23 17 11 28 14 44 0 36 -14 44 -11 28 -23 17 -7 15Z"/>
+<path transform="translate(506 37) scale(1)" d="M0 0L7 15 23 17 11 28 14 44 0 36 -14 44 -11 28 -23 17 -7 15Z"/>
+<path id="college-laurel" d="M194 72Q166 76 151 119Q120 159 104 203Q82 270 94 347Q123 462 240 534L238 530Q115 466 89 351Q69 217 142 120Z M193 72Q170 72 164 94Q188 92 193 72 M169 74Q149 78 151 112Q175 114 188 99Q178 96 161 102Z M143 96Q129 107 126 139Q151 139 162 119L143 124Z M120 119Q103 139 106 172Q136 168 145 139L120 155Z M96 155Q80 185 90 213Q113 202 125 174L99 187Z M74 202Q65 230 81 263Q110 238 108 210L91 226Z M64 249Q54 280 82 303Q104 282 100 252L82 273Z M58 296Q63 336 88 347Q104 326 100 291L82 315Q75 302 58 296 M64 344Q68 379 103 390Q116 365 103 327L92 365Q82 346 64 344 M75 394Q89 425 121 426Q129 392 115 367L107 402Q94 390 75 394 M92 434Q113 471 152 469Q155 430 130 397L129 444Q115 429 92 434 M121 483Q145 511 188 501Q183 465 158 441L163 483Q141 476 121 483 M188 471Q179 498 205 520L178 507L182 533Q204 535 223 524Q216 490 188 471 M221 487Q220 517 246 535L264 530Q254 496 221 487"/>
+<use href="#college-laurel" transform="translate(721 0) scale(-1 1)"/>
+<path d="M1 641Q65 560 177 508L195 547Q355 491 522 550L540 510Q650 558 718 641Q666 614 622 611Q658 670 664 718L569 640L551 680Q350 559 164 678L148 639L56 717Q62 672 98 608Q50 611 1 641Z"/>
+</clipPath>
+</defs>
+</svg>
 <div class="education-list">
 <article class="education-item">
 <img class="education-logo" src="assets/nsu.jpg" alt="" loading="lazy">
