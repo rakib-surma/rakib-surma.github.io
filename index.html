@@ -275,7 +275,13 @@ footer{font-size:0.85714rem}
 @media(max-width:580px){:is(#coursera,#certifications) li{flex-direction:column;gap:3px}}
 #certifications li small{display:block;margin-top:3px;font-size:.9rem;color:var(--gray)}
 #certifications>p{margin:12px 0}
-#awards h3{font-size:1.2rem}
+#awards article{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;overflow-wrap:anywhere;break-inside:avoid}
+#awards article+article{border-top:1px solid var(--card-line);margin-top:18px;padding-top:18px}
+#awards time{color:var(--blue);font-weight:700}
+#awards h3{font-size:1.2rem;margin-bottom:4px}
+#awards h3+p{font-weight:700}
+#awards p+p{margin-top:5px}
+@media(max-width:650px){#awards article{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body>
@@ -522,9 +528,31 @@ footer{font-size:0.85714rem}
 </div>
 </section>
 <section id="awards">
-<h2>Awards &amp; Recognition</h2>
-<h3>3DEXPERIENCE EDU Student Champion</h3>
-<p>Certificate of Appreciation · Dassault Systèmes · <time datetime="2025-09">September 2025</time></p>
+<h2><span aria-hidden="true">🏅</span> Awards &amp; Recognition</h2>
+<article>
+<time datetime="2025-11">November 2025</time>
+<div><h3>NITER Three-Day National Event (CAD Craft)</h3>
+<p>IPE Society of NITER</p>
+<p>I served as a judge for CAD Craft, the national CAD competition at NITER IPE Fest 2025.</p></div>
+</article>
+<article>
+<time datetime="2025-09">September 2025</time>
+<div><h3>3DEXPERIENCE EDU Student Champion</h3>
+<p>Dassault Systèmes</p>
+<p>Certificate of Appreciation · 3DEXPERIENCE ENGINEER for Students</p></div>
+</article>
+<article>
+<time datetime="2025-08">August 2025</time>
+<div><h3>3D Printing and Introduction to Design Engineering</h3>
+<p>SCADR · Rajshahi University of Engineering &amp; Technology (RUET)</p>
+<p>As SWUGN Bangladesh leader and Dassault Systèmes brand ambassador, I presented “Prospective Design Thinking: Bird’s Eye Strategy and Ant’s Eye Precision in SOLIDWORKS.” I showed how individual design details support the overall engineering goal.</p></div>
+</article>
+<article>
+<time datetime="2025-07">July 2025</time>
+<div><h3>SOLIDWORKS Essentials with CSWA Certification Focus</h3>
+<p>Moto MIST · Military Institute of Science and Technology (MIST)</p>
+<p>Certificate of Appreciation</p></div>
+</article>
 </section>
 <section id="courses">
 <h2>Courses</h2>
