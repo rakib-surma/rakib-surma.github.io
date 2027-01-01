@@ -248,8 +248,8 @@ footer{font-size:0.85714rem}
 .course-school{display:flex;align-items:center;gap:16px;margin-bottom:20px}
 .course-school img{width:72px;height:72px;object-fit:contain}
 .course-school h3{font-size:1.32rem;margin-bottom:4px}
-#courses summary{font-size:1.18rem;font-weight:700;padding:5px 0}
-#courses summary:hover{text-decoration:underline}
+:is(#courses,#certifications) summary{font-size:1.18rem;font-weight:700;padding:5px 0}
+:is(#courses,#certifications) summary:hover{text-decoration:underline}
 .semesters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:10px 0 16px}
 .semesters h4{background:var(--soft);color:var(--ink);margin:0;padding:8px 10px;border-bottom:1px solid var(--line);font-size:1.05rem}
 .semesters ul{padding:0;list-style:none}
@@ -267,12 +267,15 @@ footer{font-size:0.85714rem}
 @media(max-width:820px){.semesters{grid-template-columns:1fr}.course-school img{width:54px;height:54px}}
 #coursera{margin-top:26px;scroll-margin-top:72px}
 #coursera img{flex:none}
-#coursera ul{list-style:none;padding:0}
-#coursera li{display:flex;justify-content:space-between;gap:16px;margin:0;padding:12px 6px;overflow-wrap:anywhere}
-#coursera li+li{border-top:1px solid var(--card-line)}
-#coursera li strong{color:var(--ink)}
-#coursera time{white-space:nowrap;color:var(--blue);font-variant-numeric:tabular-nums}
-@media(max-width:580px){#coursera li{flex-direction:column;gap:3px}}
+:is(#coursera,#certifications) ul{list-style:none;padding:0}
+:is(#coursera,#certifications) li{display:flex;justify-content:space-between;gap:16px;margin:0;padding:12px 6px;overflow-wrap:anywhere}
+:is(#coursera,#certifications) li+li{border-top:1px solid var(--card-line)}
+:is(#coursera,#certifications) li strong{color:var(--ink)}
+:is(#coursera,#certifications) time{white-space:nowrap;color:var(--blue);font-variant-numeric:tabular-nums}
+@media(max-width:580px){:is(#coursera,#certifications) li{flex-direction:column;gap:3px}}
+#certifications li small{display:block;margin-top:3px;font-size:.9rem;color:var(--gray)}
+#certifications>p{margin:12px 0}
+#awards h3{font-size:1.2rem}
 </style>
 </head>
 <body>
@@ -518,7 +521,11 @@ footer{font-size:0.85714rem}
 </article>
 </div>
 </section>
-<section id="awards"><h2>Awards</h2><p class="muted">Details to be added.</p></section>
+<section id="awards">
+<h2>Awards &amp; Recognition</h2>
+<h3>3DEXPERIENCE EDU Student Champion</h3>
+<p>Certificate of Appreciation · Dassault Systèmes · <time datetime="2025-09">September 2025</time></p>
+</section>
 <section id="courses">
 <h2>Courses</h2>
 <div class="course-school">
@@ -690,7 +697,80 @@ footer{font-size:0.85714rem}
 </ul></details>
 </div>
 </section>
-<section id="certifications"><h2>Certifications</h2><p class="muted">Details to be added.</p></section>
+<section id="certifications">
+<h2>Certifications</h2>
+<p>57 certificates · 2020–2026</p>
+<details open><summary>2026 <small>(16)</small></summary><ul>
+<li><div><strong>Using Generative AI in Manuscript Preparation</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>The evolution of data visualization</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>Three contexts for data visualisation</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>Data visualization and choosing the right plot</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>The why and how of data visualization</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>From article to art: Creating visual abstracts – Parts 1 &amp; 2: A Guide to Visual Abstracts</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>Creating visual abstracts – Part 3: Designing</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>From article to art: Creating visual abstracts – Part 4: Sketching the appropriate visual elements</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>Guide to reference managers: How to effectively manage your references</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>Structuring your article correctly</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>How to write an abstract and improve your article</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>How to prepare your manuscript</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>Funding Hacks for Researchers</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>How to respond to reviewers’ comments</strong><br>Elsevier Researcher Academy</div><time datetime="2026-07">July 2026</time></li>
+<li><div><strong>SOLIDWORKS xShape Associate</strong><br>Dassault Systèmes<small>Credential ID · C-F9PZRDYMLX</small></div><time datetime="2026-05">May 2026</time></li>
+<li><div><strong>AAKRUTI Innovation Competition 2025 — Certificate of Participation</strong><br>Dassault Systèmes</div><time datetime="2026-02">February 2026</time></li>
+</ul></details>
+<details><summary>2025 <small>(13)</small></summary><ul>
+<li><div><strong>3DSwymer Associate + ENOVIA Collaborative Industry Innovator Associate</strong><br>Dassault Systèmes<small>Credential ID · C-F8U3NVCWHT</small></div><time datetime="2025-12">December 2025</time></li>
+<li><div><strong>ENOVIA Collaborative Industry Innovator Associate</strong><br>Dassault Systèmes<small>Credential ID · C-EBNUTWZVF4</small></div><time datetime="2025-12">December 2025</time></li>
+<li><div><strong>Collaborative Designer for SOLIDWORKS Associate</strong><br>Dassault Systèmes<small>Credential ID · C-ESTV6BHZG8</small></div><time datetime="2025-12">December 2025</time></li>
+<li><div><strong>SOLIDWORKS Sheet Metal Professional (CSWP-SM)</strong><br>Dassault Systèmes<small>Credential ID · C-TCAKWY5RBX</small></div><time datetime="2025-10">October 2025</time></li>
+<li><div><strong>3DEXPERIENCE EDU Student Champion</strong><br>Dassault Systèmes</div><time datetime="2025-09">September 2025</time></li>
+<li><div><strong>SOLIDWORKS Simulation Associate</strong><br>Dassault Systèmes<small>Credential ID · C-KJWT3DVY7Q</small></div><time datetime="2025-07">July 2025</time></li>
+<li><div><strong>SOLIDWORKS 3D Mold Creator Associate</strong><br>Dassault Systèmes<small>Credential ID · C-T8M7WKHS52</small></div><time datetime="2025-07">July 2025</time></li>
+<li><div><strong>SOLIDWORKS 3D Creator Associate</strong><br>Dassault Systèmes<small>Credential ID · C-DB8EJQF7HC</small></div><time datetime="2025-06">June 2025</time></li>
+<li><div><strong>SOLIDWORKS Sustainability Associate</strong><br>Dassault Systèmes<small>Credential ID · C-Q7BK9ZUG48</small></div><time datetime="2025-06">June 2025</time></li>
+<li><div><strong>3DSwymer Associate</strong><br>Dassault Systèmes<small>Credential ID · C-ENXAQF2VDB</small></div><time datetime="2025-06">June 2025</time></li>
+<li><div><strong>SOLIDWORKS Electrical Design Associate (CSWA-E)</strong><br>Dassault Systèmes<small>Credential ID · C-ZFCJ8QDGHY</small></div><time datetime="2025-06">June 2025</time></li>
+<li><div><strong>SOLIDWORKS Additive Manufacturing Associate</strong><br>Dassault Systèmes<small>Credential ID · C-DRXJL65PG2</small></div><time datetime="2025-05">May 2025</time></li>
+<li><div><strong>SOLIDWORKS CAD Design Professional (CSWP)</strong><br>Dassault Systèmes<small>Credential ID · C-6WSMNGUB83</small></div><time datetime="2025-05">May 2025</time></li>
+</ul></details>
+<details><summary>2024 <small>(2)</small></summary><ul>
+<li><div><strong>Gravity Sketch Certified Designer</strong><br>Gravity Sketch</div><time datetime="2024-07">July 2024</time></li>
+<li><div><strong>Engineering and Product Design Processes</strong><br>Arizona State University · Coursera</div><time datetime="2024-04">April 2024</time></li>
+</ul></details>
+<details><summary>2022 <small>(5)</small></summary><ul>
+<li><div><strong>Certified SOLIDWORKS Professional Advanced Surfacing (CSWPA-SU)</strong><br>Dassault Systèmes<small>Credential ID · C-BV3PGD5JW6</small></div><time datetime="2022-09">September 2022</time></li>
+<li><div><strong>SOLIDWORKS Associate – Mechanical Design (CSWA)</strong><br>Dassault Systèmes<small>Credential ID · C-W32NUSPX6Y</small></div><time datetime="2022-09">September 2022</time></li>
+<li><div><strong>Six Sigma: Define and Measure</strong><br>Technical University of Munich<small>Credential ID · 7a5b300c195544ef9ed5a1dc6455ddeb</small></div><time datetime="2022-05">May 2022</time></li>
+<li><div><strong>Mechanics of Materials III: Beam Bending</strong><br>Georgia Institute of Technology · Coursera</div><time datetime="2022-03">March 2022</time></li>
+<li><div><strong>Mechanics of Materials IV: Deflections, Buckling, Combined Loading &amp; Failure Theories</strong><br>Georgia Institute of Technology · Coursera</div><time datetime="2022-03">March 2022</time></li>
+</ul></details>
+<details><summary>2021 <small>(5)</small></summary><ul>
+<li><div><strong>Mechanics of Materials II: Thin-Walled Pressure Vessels and Torsion</strong><br>Georgia Institute of Technology · Coursera</div><time datetime="2021-10">October 2021</time></li>
+<li><div><strong>Mechanics of Materials I: Fundamentals of Stress &amp; Strain and Axial Loading</strong><br>Georgia Institute of Technology · Coursera</div><time datetime="2021-06">June 2021</time></li>
+<li><div><strong>Materials Science: 10 Things Every Engineer Should Know</strong><br>University of California, Davis · Coursera</div><time datetime="2021-01">January 2021</time></li>
+<li><div><strong>Machine Design Part I</strong><br>Georgia Institute of Technology · Coursera</div><time datetime="2021-01">January 2021</time></li>
+<li><div><strong>Differential Equations for Engineers</strong><br>The Hong Kong University of Science and Technology · Coursera</div><time datetime="2021-01">January 2021</time></li>
+</ul></details>
+<details><summary>2020 <small>(16)</small></summary><ul>
+<li><div><strong>Engineering Systems in Motion: Dynamics of Particles and Bodies in 2D Motion</strong><br>Georgia Institute of Technology · Coursera</div><time datetime="2020-12">December 2020</time></li>
+<li><div><strong>Applications in Engineering Mechanics</strong><br>Georgia Institute of Technology · Coursera</div><time datetime="2020-12">December 2020</time></li>
+<li><div><strong>Introduction to Engineering Mechanics</strong><br>Georgia Institute of Technology · Coursera</div><time datetime="2020-12">December 2020</time></li>
+<li><div><strong>Vector Calculus for Engineers</strong><br>The Hong Kong University of Science and Technology · Coursera</div><time datetime="2020-12">December 2020</time></li>
+<li><div><strong>Introduction to Thermodynamics: Transferring Energy from Here to There</strong><br>University of Michigan · Coursera</div><time datetime="2020-12">December 2020</time></li>
+<li><div><strong>Mind Control: Managing Your Mental Health During COVID-19</strong><br>University of Toronto · Coursera</div><time datetime="2020-12">December 2020</time></li>
+<li><div><strong>Google Workspace Security</strong><br>Google Cloud · Coursera</div><time datetime="2020-11">November 2020</time></li>
+<li><div><strong>COVID-19: What You Need to Know</strong><br>Osmosis · Coursera</div><time datetime="2020-11">November 2020</time></li>
+<li><div><strong>Initiating and Planning Projects</strong><br>University of California, Irvine · Coursera</div><time datetime="2020-10">October 2020</time></li>
+<li><div><strong>Building Machine Learning Pipelines in PySpark MLlib</strong><br>Coursera Guided Project</div><time datetime="2020-10">October 2020</time></li>
+<li><div><strong>SOLIDWORKS Associate – Mechanical Design (CSWA)</strong><br>Dassault Systèmes<small>Credential ID · C-EK7LGQAHS3</small></div><time datetime="2020-09">September 2020</time></li>
+<li><div><strong>Intro to Digital Manufacturing with Autodesk Fusion 360</strong><br>Autodesk · Coursera</div><time datetime="2020-09">September 2020</time></li>
+<li><div><strong>Machine Learning Pipelines with Azure ML Studio</strong><br>Coursera</div><time datetime="2020-09">September 2020</time></li>
+<li><div><strong>Programming for Everybody (Getting Started with Python)</strong><br>University of Michigan · Coursera</div><time datetime="2020-08">August 2020</time></li>
+<li><div><strong>Images and Links in HTML</strong><br>Coursera</div><time datetime="2020-06">June 2020</time></li>
+<li><div><strong>Introduction to HTML</strong><br>Coursera</div><time datetime="2020-06">June 2020</time></li>
+</ul></details>
+<p><a href="#coursera">Browse 23 Coursera certificates by topic</a></p>
+</section>
 <section id="leadership"><h2>Leadership</h2><p class="muted">Details to be added.</p></section>
 <section id="contact"><h2>Contact</h2>
 <div class="contact-phone">
