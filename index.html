@@ -243,7 +243,7 @@ footer{font-size:0.85714rem}
 
 .mist-courses{margin-bottom:26px;border-bottom:1px solid var(--card-line)}
 .mist-courses .semesters{grid-template-columns:1fr}
-.mist-courses li{grid-template-columns:7em 1fr}
+.mist-courses li{grid-template-columns:7em 1fr auto}
 .course-school{display:flex;align-items:center;gap:16px;margin-bottom:20px}
 .course-school img{width:72px;height:72px;object-fit:contain}
 .course-school h3{font-size:1.32rem;margin-bottom:4px}
@@ -252,8 +252,16 @@ footer{font-size:0.85714rem}
 .semesters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:10px 0 16px}
 .semesters h4{background:var(--soft);color:var(--ink);margin:0;padding:8px 10px;border-bottom:1px solid var(--line);font-size:1.05rem}
 .semesters ul{padding:0;list-style:none}
-.semesters li{display:grid;grid-template-columns:6em 1fr;gap:8px;margin:0;padding:8px 6px;border-bottom:1px solid var(--card-line);overflow-wrap:anywhere}
+.semesters li{display:grid;grid-template-columns:6em 1fr auto;gap:8px;margin:0;padding:8px 6px;border-bottom:1px solid var(--card-line);overflow-wrap:anywhere}
 .semesters span{font-size:.93em;color:var(--blue);font-weight:700}
+.credit-total{display:block;color:var(--blue);margin-top:4px}
+.semesters h4{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.semesters data{grid-column:3;grid-row:1;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.93em}
+@media(max-width:430px){
+ #courses .semesters li{grid-template-columns:1fr auto;gap:3px 8px}
+ .semesters li span{grid-row:1;grid-column:1}
+ .semesters data{grid-column:2}
+}
 .semesters .optional::after{content:"";border-bottom:1px dashed var(--subtle-line);margin:0 0 4px}
 @media(max-width:820px){.semesters{grid-template-columns:1fr}.course-school img{width:54px;height:54px}}
 </style>
@@ -475,127 +483,127 @@ footer{font-size:0.85714rem}
 <div class="course-school">
 <img src="assets/mist.png" alt="" loading="lazy">
 <div><h3>Graduate Coursework in Aeronautical Engineering</h3>
-<p>Military Institute of Science and Technology (MIST)</p></div>
+<p>Military Institute of Science and Technology (MIST)</p><strong class="credit-total">Total credits · 12.00</strong></div>
 </div>
 <details class="mist-courses" open>
 <summary>April – July 2025</summary>
 <div class="semesters"><div>
-<h4>Courses and seminar</h4>
+<h4>Semester total<span>12.00 credits</span></h4>
 <ul>
-<li><span>AE 6101</span>Seminar (non-credit)</li>
-<li><span>AE 6102</span>Advanced Numerical Analysis</li>
-<li><span>AEAS 6132</span>Advanced Theory of Vibrations</li>
-<li><span>AEAS 6143</span>Fracture Mechanics</li>
-<li><span>AEAV 6217</span>Advanced Control Systems</li>
+<li><span>AE 6101</span>Seminar (non-credit)<data value="0.00">0.00 cr</data></li>
+<li><span>AE 6102</span>Advanced Numerical Analysis<data value="3.00">3.00 cr</data></li>
+<li><span>AEAS 6132</span>Advanced Theory of Vibrations<data value="3.00">3.00 cr</data></li>
+<li><span>AEAS 6143</span>Fracture Mechanics<data value="3.00">3.00 cr</data></li>
+<li><span>AEAV 6217</span>Advanced Control Systems<data value="3.00">3.00 cr</data></li>
 </ul>
 </div></div>
 </details>
 <div class="course-school">
 <img src="assets/hstu.png" alt="" loading="lazy">
 <div><h3>B.Sc. in Mechanical Engineering</h3>
-<p>Hajee Mohammad Danesh Science and Technology University</p></div>
+<p>Hajee Mohammad Danesh Science and Technology University</p><strong class="credit-total">Total credits · 161.25</strong></div>
 </div>
 <details open><summary>Level 4</summary>
 <div class="semesters">
-<div><h4>Semester I</h4><ul>
-<li><span>MEE 421</span>Fluid Machinery</li>
-<li><span>MEE 431</span>Machine Tools</li>
-<li><span>MEE 401</span>Internal Combustion Engines</li>
-<li><span>MEE 415</span>Refrigeration and Air Conditioning</li>
-<li class="optional"><span>Optional 1</span></li>
-<li><span>MEE 422</span>Fluid Machinery Sessional</li>
-<li><span>MEE 432</span>Machine Tools Sessional</li>
-<li><span>MEE 402</span>Heat Engines Sessional</li>
-<li><span>MEE 416</span>Refrigeration and Air Conditioning Sessional</li>
-<li><span>MEE 400</span>Project and Thesis</li>
+<div><h4>Semester I<span>21.75 credits</span></h4><ul>
+<li><span>MEE 421</span>Fluid Machinery<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 431</span>Machine Tools<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 401</span>Internal Combustion Engines<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 415</span>Refrigeration and Air Conditioning<data value="3.00">3.00 cr</data></li>
+<li class="optional"><span>Optional 1</span><data value="3.00">3.00 cr</data></li>
+<li><span>MEE 422</span>Fluid Machinery Sessional<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 432</span>Machine Tools Sessional<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 402</span>Heat Engines Sessional<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 416</span>Refrigeration and Air Conditioning Sessional<data value="1.50">1.50 cr</data></li>
+<li><span>MEE 400</span>Project and Thesis<data value="3.00">3.00 cr</data></li>
 </ul></div>
-<div><h4>Semester II</h4><ul>
-<li><span>MEE 403</span>Power Plant Engineering</li>
-<li><span>MEE 461</span>Control System Engineering</li>
-<li class="optional"><span>Optional 2</span></li>
-<li class="optional"><span>Optional 3</span></li>
-<li><span>MEE 481</span>Industrial Management</li>
-<li><span>MEE 404</span>Steam Laboratories Sessional</li>
-<li><span>MEE 462</span>Control System Engineering Sessional</li>
-<li><span>MEE 400</span>Project and Thesis</li>
+<div><h4>Semester II<span>20.25 credits</span></h4><ul>
+<li><span>MEE 403</span>Power Plant Engineering<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 461</span>Control System Engineering<data value="3.00">3.00 cr</data></li>
+<li class="optional"><span>Optional 2</span><data value="3.00">3.00 cr</data></li>
+<li class="optional"><span>Optional 3</span><data value="3.00">3.00 cr</data></li>
+<li><span>MEE 481</span>Industrial Management<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 404</span>Steam Laboratories Sessional<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 462</span>Control System Engineering Sessional<data value="1.50">1.50 cr</data></li>
+<li><span>MEE 400</span>Project and Thesis<data value="3.00">3.00 cr</data></li>
 </ul></div>
 </div></details>
 <details><summary>Level 3</summary>
 <div class="semesters">
-<div><h4>Semester I</h4><ul>
-<li><span>MEE 341</span>Machine Design I</li>
-<li><span>MEE 305</span>Fluid Mechanics I</li>
-<li><span>MEE 345</span>Mechanics of Machinery</li>
-<li><span>MEE 301</span>Heat and Mass Transfer</li>
-<li><span>MEE 361</span>Instrumentation and Measurement</li>
-<li><span>MEE 342</span>Machine Design Sessional I</li>
-<li><span>MEE 306</span>Fluid Mechanics Sessional I</li>
-<li><span>MEE 346</span>Mechanics of Machinery Sessional</li>
-<li><span>MEE 302</span>Heat Transfer Sessional</li>
-<li><span>MEE 362</span>Instrumentation and Measurement Sessional</li>
+<div><h4>Semester I<span>20.50 credits</span></h4><ul>
+<li><span>MEE 341</span>Machine Design I<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 305</span>Fluid Mechanics I<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 345</span>Mechanics of Machinery<data value="4.00">4.00 cr</data></li>
+<li><span>MEE 301</span>Heat and Mass Transfer<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 361</span>Instrumentation and Measurement<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 342</span>Machine Design Sessional I<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 306</span>Fluid Mechanics Sessional I<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 346</span>Mechanics of Machinery Sessional<data value="1.50">1.50 cr</data></li>
+<li><span>MEE 302</span>Heat Transfer Sessional<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 362</span>Instrumentation and Measurement Sessional<data value="0.75">0.75 cr</data></li>
 </ul></div>
-<div><h4>Semester II</h4><ul>
-<li><span>MEE 331</span>Production Processes</li>
-<li><span>MEE 307</span>Fluid Mechanics II</li>
-<li><span>MEE 343</span>Machine Design II</li>
-<li><span>MEE 381</span>Measurement and Quality Control</li>
-<li><span>MEE 303</span>Convection, Boiling, Condensation and Mass Transfer</li>
-<li><span>MEE 333</span>Mechatronics</li>
-<li><span>MEE 332</span>Production Process Sessional</li>
-<li><span>MEE 308</span>Fluid Mechanics Sessional II</li>
-<li><span>MEE 344</span>Machine Design Sessional II</li>
-<li><span>MEE 382</span>Measurement and Quality Control Sessional</li>
-<li><span>MEE 304</span>Heat and Mass Transfer Sessional</li>
-<li><span>MEE 370</span>Industrial Training</li>
+<div><h4>Semester II<span>20.75 credits</span></h4><ul>
+<li><span>MEE 331</span>Production Processes<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 307</span>Fluid Mechanics II<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 343</span>Machine Design II<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 381</span>Measurement and Quality Control<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 303</span>Convection, Boiling, Condensation and Mass Transfer<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 333</span>Mechatronics<data value="2.00">2.00 cr</data></li>
+<li><span>MEE 332</span>Production Process Sessional<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 308</span>Fluid Mechanics Sessional II<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 344</span>Machine Design Sessional II<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 382</span>Measurement and Quality Control Sessional<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 304</span>Heat and Mass Transfer Sessional<data value="0.75">0.75 cr</data></li>
+<li><span>MEE 370</span>Industrial Training (4 weeks)<data value="0.00">0.00 cr</data></li>
 </ul></div>
 </div></details>
 <details><summary>Level 2</summary>
 <div class="semesters">
-<div><h4>Semester I</h4><ul>
-<li><span>MEE 241</span>Engineering Mechanics II</li>
-<li><span>EEE 221</span>Electrical and Electronics Technology</li>
-<li><span>MAT 273</span>Mathematics III</li>
-<li><span>MEE 201</span>Basic Thermodynamics</li>
-<li><span>SSL 239</span>Sociology</li>
-<li><span>SSL 241</span>English</li>
-<li><span>EEE 222</span>Electrical and Electronics Technology Sessional</li>
-<li><span>MEE 202</span>Basic Thermodynamics Sessional</li>
+<div><h4>Semester I<span>20.00 credits</span></h4><ul>
+<li><span>MEE 241</span>Engineering Mechanics II<data value="2.00">2.00 cr</data></li>
+<li><span>EEE 221</span>Electrical and Electronics Technology<data value="3.00">3.00 cr</data></li>
+<li><span>MAT 273</span>Mathematics III<data value="4.00">4.00 cr</data></li>
+<li><span>MEE 201</span>Basic Thermodynamics<data value="3.00">3.00 cr</data></li>
+<li><span>SSL 239</span>Sociology<data value="3.00">3.00 cr</data></li>
+<li><span>SSL 241</span>English<data value="2.00">2.00 cr</data></li>
+<li><span>EEE 222</span>Electrical and Electronics Technology Sessional<data value="1.50">1.50 cr</data></li>
+<li><span>MEE 202</span>Basic Thermodynamics Sessional<data value="1.50">1.50 cr</data></li>
 </ul></div>
-<div><h4>Semester II</h4><ul>
-<li><span>MEE 291</span>Metallic Materials</li>
-<li><span>MEE 261</span>Numerical Analysis</li>
-<li><span>CIE 227</span>Mechanics of Solids</li>
-<li><span>MAT 275</span>Mathematics IV</li>
-<li><span>ACT 209</span>Principles of Accounting</li>
-<li><span>MEE 292</span>Metallic Materials Sessional</li>
-<li><span>MEE 262</span>Numerical Analysis Sessional</li>
-<li><span>CIE 228</span>Mechanics of Solids Sessional</li>
-<li><span>MEE 260</span>Mechanical Engineering Drawing II</li>
+<div><h4>Semester II<span>19.25 credits</span></h4><ul>
+<li><span>MEE 291</span>Metallic Materials<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 261</span>Numerical Analysis<data value="3.00">3.00 cr</data></li>
+<li><span>CIE 227</span>Mechanics of Solids<data value="3.00">3.00 cr</data></li>
+<li><span>MAT 275</span>Mathematics IV<data value="3.00">3.00 cr</data></li>
+<li><span>ACT 209</span>Principles of Accounting<data value="2.00">2.00 cr</data></li>
+<li><span>MEE 292</span>Metallic Materials Sessional<data value="1.50">1.50 cr</data></li>
+<li><span>MEE 262</span>Numerical Analysis Sessional<data value="0.75">0.75 cr</data></li>
+<li><span>CIE 228</span>Mechanics of Solids Sessional<data value="1.50">1.50 cr</data></li>
+<li><span>MEE 260</span>Mechanical Engineering Drawing II<data value="1.50">1.50 cr</data></li>
 </ul></div>
 </div></details>
 <details><summary>Level 1</summary>
 <div class="semesters">
-<div><h4>Semester I</h4><ul>
-<li><span>PHY 151</span>Physics I</li>
-<li><span>CHE 135</span>Chemistry I</li>
-<li><span>MAT 187</span>Mathematics I</li>
-<li><span>MEE 161</span>Introduction to Mechanical Engineering</li>
-<li><span>EEE 113</span>Fundamentals of Electrical Engineering</li>
-<li><span>CHE 136</span>Chemistry I Sessional</li>
-<li><span>EEE 114</span>Fundamentals of Electrical Engineering Sessional</li>
-<li><span>AIE 136 / MEE 130</span>Foundry and Welding Shops</li>
-<li><span>MEE 160</span>Basic Engineering Drawing I</li>
+<div><h4>Semester I<span>19.25 credits</span></h4><ul>
+<li><span>PHY 151</span>Physics I<data value="3.00">3.00 cr</data></li>
+<li><span>CHE 135</span>Chemistry I<data value="3.00">3.00 cr</data></li>
+<li><span>MAT 187</span>Mathematics I<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 161</span>Introduction to Mechanical Engineering<data value="2.00">2.00 cr</data></li>
+<li><span>EEE 113</span>Fundamentals of Electrical Engineering<data value="3.00">3.00 cr</data></li>
+<li><span>CHE 136</span>Chemistry I Sessional<data value="1.50">1.50 cr</data></li>
+<li><span>EEE 114</span>Fundamentals of Electrical Engineering Sessional<data value="0.75">0.75 cr</data></li>
+<li><span>AIE 136 / MEE 130</span>Foundry and Welding Shops<data value="1.50">1.50 cr</data></li>
+<li><span>MEE 160</span>Basic Engineering Drawing I<data value="1.50">1.50 cr</data></li>
 </ul></div>
-<div><h4>Semester II</h4><ul>
-<li><span>PHY 153</span>Physics II</li>
-<li><span>CHE 137</span>Chemistry II</li>
-<li><span>MAT 189</span>Mathematics II</li>
-<li><span>MEE 171</span>Computer Programming Language</li>
-<li><span>ECN 103</span>Economics</li>
-<li><span>MEE 105</span>Engineering Mechanics I</li>
-<li><span>PHY 154</span>Physics Sessional</li>
-<li><span>MEE 172</span>Computer Programming Language Sessional</li>
-<li><span>MEE 170</span>Machine Shop Practice</li>
+<div><h4>Semester II<span>19.50 credits</span></h4><ul>
+<li><span>PHY 153</span>Physics II<data value="3.00">3.00 cr</data></li>
+<li><span>CHE 137</span>Chemistry II<data value="3.00">3.00 cr</data></li>
+<li><span>MAT 189</span>Mathematics II<data value="3.00">3.00 cr</data></li>
+<li><span>MEE 171</span>Computer Programming Language<data value="2.00">2.00 cr</data></li>
+<li><span>ECN 103</span>Economics<data value="2.00">2.00 cr</data></li>
+<li><span>MEE 105</span>Engineering Mechanics I<data value="2.00">2.00 cr</data></li>
+<li><span>PHY 154</span>Physics Sessional<data value="1.50">1.50 cr</data></li>
+<li><span>MEE 172</span>Computer Programming Language Sessional<data value="1.50">1.50 cr</data></li>
+<li><span>MEE 170</span>Machine Shop Practice<data value="1.50">1.50 cr</data></li>
 </ul></div>
 </div></details>
 </section>
