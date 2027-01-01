@@ -240,6 +240,19 @@ footer{font-size:0.85714rem}
 }
 @media print{nav,.years,button,footer{display:none}section{break-inside:avoid}}
 @media print{.profile .photo-open{display:block}.photo-dialog[open]{display:none}}
+
+.course-school{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.course-school img{width:72px;height:72px;object-fit:contain}
+.course-school h3{font-size:1.32rem;margin-bottom:4px}
+#courses summary{font-size:1.18rem;font-weight:700;padding:5px 0}
+#courses summary:hover{text-decoration:underline}
+.semesters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:10px 0 16px}
+.semesters h4{background:var(--soft);color:var(--ink);margin:0;padding:8px 10px;border-bottom:1px solid var(--line);font-size:1.05rem}
+.semesters ul{padding:0;list-style:none}
+.semesters li{display:grid;grid-template-columns:6em 1fr;gap:8px;margin:0;padding:8px 6px;border-bottom:1px solid var(--card-line);overflow-wrap:anywhere}
+.semesters span{font-size:.93em;color:var(--blue);font-weight:700}
+.semesters .optional::after{content:"";border-bottom:1px dashed var(--subtle-line);margin:0 0 4px}
+@media(max-width:820px){.semesters{grid-template-columns:1fr}.course-school img{width:54px;height:54px}}
 </style>
 </head>
 <body>
@@ -454,7 +467,117 @@ footer{font-size:0.85714rem}
 </div>
 </section>
 <section id="awards"><h2>Awards</h2><p class="muted">Details to be added.</p></section>
-<section id="courses"><h2>Courses</h2><p class="muted">Details to be added.</p></section>
+<section id="courses">
+<h2>Courses</h2>
+<div class="course-school">
+<img src="assets/hstu.png" alt="" loading="lazy">
+<div><h3>B.Sc. in Mechanical Engineering</h3>
+<p>Hajee Mohammad Danesh Science and Technology University</p></div>
+</div>
+<details open><summary>Level 4</summary>
+<div class="semesters">
+<div><h4>Semester I</h4><ul>
+<li><span>MEE 421</span>Fluid Machinery</li>
+<li><span>MEE 431</span>Machine Tools</li>
+<li><span>MEE 401</span>Internal Combustion Engines</li>
+<li><span>MEE 415</span>Refrigeration and Air Conditioning</li>
+<li class="optional"><span>Optional 1</span></li>
+<li><span>MEE 422</span>Fluid Machinery Sessional</li>
+<li><span>MEE 432</span>Machine Tools Sessional</li>
+<li><span>MEE 402</span>Heat Engines Sessional</li>
+<li><span>MEE 416</span>Refrigeration and Air Conditioning Sessional</li>
+<li><span>MEE 400</span>Project and Thesis</li>
+</ul></div>
+<div><h4>Semester II</h4><ul>
+<li><span>MEE 403</span>Power Plant Engineering</li>
+<li><span>MEE 461</span>Control System Engineering</li>
+<li class="optional"><span>Optional 2</span></li>
+<li class="optional"><span>Optional 3</span></li>
+<li><span>MEE 481</span>Industrial Management</li>
+<li><span>MEE 404</span>Steam Laboratories Sessional</li>
+<li><span>MEE 462</span>Control System Engineering Sessional</li>
+<li><span>MEE 400</span>Project and Thesis</li>
+</ul></div>
+</div></details>
+<details><summary>Level 3</summary>
+<div class="semesters">
+<div><h4>Semester I</h4><ul>
+<li><span>MEE 341</span>Machine Design I</li>
+<li><span>MEE 305</span>Fluid Mechanics I</li>
+<li><span>MEE 345</span>Mechanics of Machinery</li>
+<li><span>MEE 301</span>Heat and Mass Transfer</li>
+<li><span>MEE 361</span>Instrumentation and Measurement</li>
+<li><span>MEE 342</span>Machine Design Sessional I</li>
+<li><span>MEE 306</span>Fluid Mechanics Sessional I</li>
+<li><span>MEE 346</span>Mechanics of Machinery Sessional</li>
+<li><span>MEE 302</span>Heat Transfer Sessional</li>
+<li><span>MEE 362</span>Instrumentation and Measurement Sessional</li>
+</ul></div>
+<div><h4>Semester II</h4><ul>
+<li><span>MEE 331</span>Production Processes</li>
+<li><span>MEE 307</span>Fluid Mechanics II</li>
+<li><span>MEE 343</span>Machine Design II</li>
+<li><span>MEE 381</span>Measurement and Quality Control</li>
+<li><span>MEE 303</span>Convection, Boiling, Condensation and Mass Transfer</li>
+<li><span>MEE 333</span>Mechatronics</li>
+<li><span>MEE 332</span>Production Process Sessional</li>
+<li><span>MEE 308</span>Fluid Mechanics Sessional II</li>
+<li><span>MEE 344</span>Machine Design Sessional II</li>
+<li><span>MEE 382</span>Measurement and Quality Control Sessional</li>
+<li><span>MEE 304</span>Heat and Mass Transfer Sessional</li>
+<li><span>MEE 370</span>Industrial Training</li>
+</ul></div>
+</div></details>
+<details><summary>Level 2</summary>
+<div class="semesters">
+<div><h4>Semester I</h4><ul>
+<li><span>MEE 241</span>Engineering Mechanics II</li>
+<li><span>EEE 221</span>Electrical and Electronics Technology</li>
+<li><span>MAT 273</span>Mathematics III</li>
+<li><span>MEE 201</span>Basic Thermodynamics</li>
+<li><span>SSL 239</span>Sociology</li>
+<li><span>SSL 241</span>English</li>
+<li><span>EEE 222</span>Electrical and Electronics Technology Sessional</li>
+<li><span>MEE 202</span>Basic Thermodynamics Sessional</li>
+</ul></div>
+<div><h4>Semester II</h4><ul>
+<li><span>MEE 291</span>Metallic Materials</li>
+<li><span>MEE 261</span>Numerical Analysis</li>
+<li><span>CIE 227</span>Mechanics of Solids</li>
+<li><span>MAT 275</span>Mathematics IV</li>
+<li><span>ACT 209</span>Principles of Accounting</li>
+<li><span>MEE 292</span>Metallic Materials Sessional</li>
+<li><span>MEE 262</span>Numerical Analysis Sessional</li>
+<li><span>CIE 228</span>Mechanics of Solids Sessional</li>
+<li><span>MEE 260</span>Mechanical Engineering Drawing II</li>
+</ul></div>
+</div></details>
+<details><summary>Level 1</summary>
+<div class="semesters">
+<div><h4>Semester I</h4><ul>
+<li><span>PHY 151</span>Physics I</li>
+<li><span>CHE 135</span>Chemistry I</li>
+<li><span>MAT 187</span>Mathematics I</li>
+<li><span>MEE 161</span>Introduction to Mechanical Engineering</li>
+<li><span>EEE 113</span>Fundamentals of Electrical Engineering</li>
+<li><span>CHE 136</span>Chemistry I Sessional</li>
+<li><span>EEE 114</span>Fundamentals of Electrical Engineering Sessional</li>
+<li><span>AIE 136 / MEE 130</span>Foundry and Welding Shops</li>
+<li><span>MEE 160</span>Basic Engineering Drawing I</li>
+</ul></div>
+<div><h4>Semester II</h4><ul>
+<li><span>PHY 153</span>Physics II</li>
+<li><span>CHE 137</span>Chemistry II</li>
+<li><span>MAT 189</span>Mathematics II</li>
+<li><span>MEE 171</span>Computer Programming Language</li>
+<li><span>ECN 103</span>Economics</li>
+<li><span>MEE 105</span>Engineering Mechanics I</li>
+<li><span>PHY 154</span>Physics Sessional</li>
+<li><span>MEE 172</span>Computer Programming Language Sessional</li>
+<li><span>MEE 170</span>Machine Shop Practice</li>
+</ul></div>
+</div></details>
+</section>
 <section id="certifications"><h2>Certifications</h2><p class="muted">Details to be added.</p></section>
 <section id="leadership"><h2>Leadership</h2><p class="muted">Details to be added.</p></section>
 <section id="contact"><h2>Contact</h2>
