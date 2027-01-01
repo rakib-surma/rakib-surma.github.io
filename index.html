@@ -39,25 +39,25 @@ button{background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:3px solid #bd5b07;outline-offset:3px}
 .sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 header{text-align:center;position:relative;margin-inline:calc(50% - min(49vw - 6px,1080px));padding:clamp(48px,4vw,80px) min(16vw,320px);border-radius:10px;background:#021426 url("assets/aerospace-research.png") center 45%/cover no-repeat;text-wrap:balance;text-shadow:0 2px 8px #00101e}
-.theme-toggle{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:white;background:#01162a80}
-.theme-toggle:hover{background:#0c4661}
+.appearance-anchor{position:absolute;top:6px;right:6px;z-index:10;text-align:left;text-shadow:none;text-wrap:wrap}
+.theme-toggle{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:white;background:#01162a80}
+.theme-toggle:hover,.theme-toggle[aria-expanded=true]{background:#0c4661}
 .theme-toggle:focus-visible{outline-color:white}
 .appearance-close:hover{background:var(--soft)}
 .theme-toggle svg,.appearance-close svg{display:block;width:20px;height:20px}
-.appearance{width:min(460px,94vw);max-width:none;max-height:92vh;max-height:92dvh;margin:auto;padding:clamp(16px,4vw,26px);border:1px solid var(--border);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:0 16px 60px #0002;font:inherit}
-.appearance::backdrop{background:rgba(4,12,22,.48)}
-html:has(.appearance[open]){overflow:hidden}
+.appearance{position:absolute;right:0;top:100%;width:min(370px,100vw - 36px);max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px);overflow:auto;overscroll-behavior:contain;padding:16px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 10px 36px #00152b38;overflow-wrap:anywhere}
+.appearance::before{content:"";display:block;position:absolute;top:0;right:14px;width:16px;height:3px;background:var(--blue);border-radius:0 0 3px 3px}
 .appearance h2{margin:0;font-size:1.45rem}
 .appearance h3{margin:0 0 14px;font-size:1.15rem}
 .appearance-close{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:inherit;margin:-6px -6px -6px 0}
 .appearance-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.appearance fieldset{min-width:0;border:none;margin:22px 0;padding:0}
+.appearance fieldset{min-width:0;border:none;margin:14px 0;padding:0}
 .appearance legend,.appearance label{font-weight:700;padding:0}
 .appearance p{color:var(--text);margin:3px 0 0;font-size:.95rem}
 .mode-options{display:flex;gap:7px;margin-top:13px}
-.mode-options label{position:relative;flex:1;cursor:pointer}
+.mode-options label{min-width:0;position:relative;flex:1;cursor:pointer}
 .mode-options input{position:absolute;opacity:0}
-.mode-options span{display:grid;place-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:12px 0}
+.mode-options span{font-size:min(1rem,4.6vw);display:grid;place-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:12px 0}
 .mode-options svg{width:21px;height:21px}
 .mode-options input:checked+span{color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px;border-color:currentColor}
 .mode-options input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
@@ -73,15 +73,15 @@ html:has(.appearance[open]){overflow:hidden}
 .appearance .done{padding:8px 22px;border-radius:24px;background:var(--ink);color:var(--page)}
 :root[data-motion=reduce] *,:root[data-motion=reduce] *::before,:root[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media print{.appearance[open]{display:none}}
+@media print{.appearance-anchor{display:none}}
 h1,h2,h3,p,ul{margin:0}
 h1,h2,h3{color:var(--ink);font-family:inherit;line-height:1.25}
 h1{font-size:clamp(1.85rem,2.32vw,3.35rem);color:white;font-weight:400;letter-spacing:-.015em;margin-bottom:12px}
-header p{font-size:clamp(1.14rem,1.24vw,1.72rem);font-weight:400;color:#e3f5fc}
+header>p{font-size:clamp(1.14rem,1.24vw,1.72rem);font-weight:400;color:#e3f5fc}
 @media(max-width:900px){
 header{padding-inline:12%;background-image:linear-gradient(#00132866,#00132866),url("assets/aerospace-research.png")}
 }
-@media print{header{background:none;margin:0;padding:12px;text-shadow:none}header h1,header p{color:black}}
+@media print{header{background:none;margin:0;padding:12px;text-shadow:none}header h1,header>p{color:black}}
 section{padding:28px 0;border-bottom:1px solid var(--line);scroll-margin-top:68px}
 h2{font-size:1.71429rem;font-weight:700;margin-bottom:16px}
 .profile,.entry{display:grid;grid-template-columns:210px 1fr;gap:30px;align-items:center}
@@ -209,7 +209,7 @@ body{margin-top:14px}
 @media(max-width:580px){
 header{padding:52px 5% 36px;background-position:70% center;background-image:linear-gradient(90deg,#00132844,#001328a6),url("assets/aerospace-research.png")}
 h1{font-size:1.7rem}
-header p{font-size:1.07rem}
+header>p{font-size:1.07rem}
 section{padding:21px 0}
 .profile{display:block}
 .photo-open{width:29%;float:left;margin:0 15px 10px 0}
@@ -271,9 +271,31 @@ footer{font-size:0.85714rem}
 <a class="skip" href="#about">Skip to profile</a>
 
 <header id="top">
-<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Appearance" aria-haspopup="dialog" aria-controls="appearance" title="Appearance">
+<div class="appearance-anchor">
+<button id="theme-toggle" class="theme-toggle" type="button" aria-label="Appearance" aria-haspopup="dialog" aria-controls="appearance" aria-expanded="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/><path fill="currentColor" stroke="none" d="M12 7a5 5 0 0 0 0 10Z"/></svg>
 </button>
+<div hidden role="dialog" class="appearance" id="appearance" aria-labelledby="appearance-title">
+<form>
+<div class="appearance-row"><h2 id="appearance-title">Appearance</h2>
+<button class="appearance-close" aria-label="Close appearance settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+<fieldset aria-describedby="color-help"><legend>Color mode</legend>
+<p id="color-help">Use light or dark colors, or follow your system settings.</p>
+<div class="mode-options">
+<label><input type="radio" name="mode" value="system"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3M8 20h8"/></svg>System</span></label>
+<label><input type="radio" name="mode" value="light"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Light</span></label>
+<label><input type="radio" name="mode" value="dark"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg>Dark</span></label>
+</div></fieldset>
+<div class="advanced"><h3>Advanced</h3>
+<div class="appearance-row"><label for="base-size">Base text size</label><output for="base-size" id="size-value"></output></div>
+<input type="range" id="base-size" min="12" max="20" step="1" value="14">
+<div class="appearance-row"><div><label for="reduce-motion">Reduce motion</label><p id="motion-help">Reduce animations and transitions.</p></div>
+<input type="checkbox" role="switch" id="reduce-motion" aria-describedby="motion-help"></div>
+</div>
+<div class="appearance-row controls"><button type="button" id="reset-appearance">Reset to defaults</button><button class="done">Done</button></div>
+</form>
+</div>
+</div>
 <h1>Scientific AI and Computational Aerospace Research</h1>
 <p>Advancing aerospace engineering through AI and computational physics.</p>
 </header>
@@ -635,26 +657,7 @@ footer{font-size:0.85714rem}
 </div></section>
 </main>
 <footer><span>© Md Rakibul Islam (Rakib)</span><a href="#top">Back to top ↑</a></footer>
-<dialog class="appearance" id="appearance" aria-labelledby="appearance-title">
-<form method="dialog">
-<div class="appearance-row"><h2 id="appearance-title">Appearance</h2>
-<button class="appearance-close" aria-label="Close appearance settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-<fieldset aria-describedby="color-help"><legend>Color mode</legend>
-<p id="color-help">Use light or dark colors, or follow your system settings.</p>
-<div class="mode-options">
-<label><input type="radio" name="mode" value="system"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3M8 20h8"/></svg>System</span></label>
-<label><input type="radio" name="mode" value="light"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Light</span></label>
-<label><input type="radio" name="mode" value="dark"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg>Dark</span></label>
-</div></fieldset>
-<div class="advanced"><h3>Advanced</h3>
-<div class="appearance-row"><label for="base-size">Base text size</label><output for="base-size" id="size-value"></output></div>
-<input type="range" id="base-size" min="12" max="20" step="1" value="14">
-<div class="appearance-row"><div><label for="reduce-motion">Reduce motion</label><p id="motion-help">Reduce animations and transitions.</p></div>
-<input type="checkbox" role="switch" id="reduce-motion" aria-describedby="motion-help"></div>
-</div>
-<div class="appearance-row controls"><button type="button" id="reset-appearance">Reset to defaults</button><button class="done">Done</button></div>
-</form>
-</dialog>
+
 <dialog id="profile-photo" class="photo-dialog" aria-label="Profile photo of Md Rakibul Islam">
 <form method="dialog"><button type="submit" autofocus>Close <span aria-hidden="true">✕</span></button></form>
 </dialog>
@@ -721,13 +724,49 @@ document.querySelectorAll('[data-year]').forEach(button=>button.onclick=()=>{
    Object.assign(root.dataset,{theme:'system',size:'14',motion:'normal'})
    save()
  }
- button.onclick=()=>dialog.showModal()
- dialog.onclose=()=>button.focus({preventScroll:true})
- dialog.onclick=event=>{
-   if(event.target!==dialog)return
-   const r=dialog.getBoundingClientRect()
-   if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close()
+ const anchor=button.parentElement
+ let pinned=false,leaveTimer
+ function setOpen(open){
+   clearTimeout(leaveTimer)
+   dialog.hidden=!open
+   button.setAttribute('aria-expanded',String(open))
+   if(!open)pinned=false
  }
+ function dismiss(){
+   setOpen(false)
+   button.focus({preventScroll:true})
+ }
+ anchor.addEventListener('pointerenter',event=>{
+   if(event.pointerType==='mouse')setOpen(true)
+ })
+ anchor.addEventListener('pointerleave',event=>{
+   if(event.pointerType==='mouse'&&!pinned){
+     leaveTimer=setTimeout(()=>{
+       if(!dialog.contains(document.activeElement))setOpen(false)
+     },200)
+   }
+ })
+ button.onclick=event=>{
+   if(pinned)return setOpen(false)
+   setOpen(true)
+   pinned=true
+   if(event.detail===0)form.querySelector('input:checked').focus()
+ }
+ form.onsubmit=event=>{
+   event.preventDefault()
+   dismiss()
+ }
+ document.addEventListener('keydown',event=>{
+   if(event.key==='Escape'&&!dialog.hidden){
+     if(anchor.contains(document.activeElement))dismiss()
+     else setOpen(false)
+   }
+ })
+ function closeOutside(event){
+   if(!dialog.hidden&&!anchor.contains(event.target))setOpen(false)
+ }
+ document.addEventListener('pointerdown',closeOutside)
+ document.addEventListener('focusin',closeOutside)
  systemTheme.addEventListener('change',syncTheme)
  systemMotion.addEventListener('change',syncMotion)
  render()
