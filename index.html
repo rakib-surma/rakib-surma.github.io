@@ -241,6 +241,9 @@ footer{font-size:0.85714rem}
 @media print{nav,.years,button,footer{display:none}section{break-inside:avoid}}
 @media print{.profile .photo-open{display:block}.photo-dialog[open]{display:none}}
 
+.mist-courses{margin-bottom:26px;border-bottom:1px solid var(--card-line)}
+.mist-courses .semesters{grid-template-columns:1fr}
+.mist-courses li{grid-template-columns:7em 1fr}
 .course-school{display:flex;align-items:center;gap:16px;margin-bottom:20px}
 .course-school img{width:72px;height:72px;object-fit:contain}
 .course-school h3{font-size:1.32rem;margin-bottom:4px}
@@ -469,6 +472,24 @@ footer{font-size:0.85714rem}
 <section id="awards"><h2>Awards</h2><p class="muted">Details to be added.</p></section>
 <section id="courses">
 <h2>Courses</h2>
+<div class="course-school">
+<img src="assets/mist.png" alt="" loading="lazy">
+<div><h3>Graduate Coursework in Aeronautical Engineering</h3>
+<p>Military Institute of Science and Technology (MIST)</p></div>
+</div>
+<details class="mist-courses" open>
+<summary>April – July 2025</summary>
+<div class="semesters"><div>
+<h4>Courses and seminar</h4>
+<ul>
+<li><span>AE 6101</span>Seminar (non-credit)</li>
+<li><span>AE 6102</span>Advanced Numerical Analysis</li>
+<li><span>AEAS 6132</span>Advanced Theory of Vibrations</li>
+<li><span>AEAS 6143</span>Fracture Mechanics</li>
+<li><span>AEAV 6217</span>Advanced Control Systems</li>
+</ul>
+</div></div>
+</details>
 <div class="course-school">
 <img src="assets/hstu.png" alt="" loading="lazy">
 <div><h3>B.Sc. in Mechanical Engineering</h3>
