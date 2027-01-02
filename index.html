@@ -290,6 +290,18 @@ footer{font-size:0.85714rem}
 .contact-grid>*:hover{background:var(--soft);border-color:var(--blue)}
 @media(max-width:800px){.contact-layout{grid-template-columns:minmax(0,1fr);gap:16px}}
 @media(max-width:440px){.contact-grid{gap:4px}}
+#projects h3{margin:4px 0 8px}
+#projects .project-meta{color:var(--blue);font-weight:700}
+#projects .project-body{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:24px;align-items:center;margin:16px 0}
+#projects p+p{margin-top:10px}
+#projects figure{margin:0;background:var(--soft);border:1px solid var(--card-line);border-radius:8px;padding:12px}
+#projects svg{display:block;width:100%;color:var(--blue)}
+#projects figcaption{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;line-height:1.4}
+#projects figcaption strong{display:block;color:var(--ink)}
+#projects details{padding-bottom:0}
+@media(max-width:760px){#projects .project-body{grid-template-columns:1fr;gap:16px}#projects figure{width:min(100%,360px);justify-self:center}}
+.steering-layout{display:block;font-weight:700}
+.steering-layout img{display:block;width:100%;height:auto;border:1px solid var(--card-line);border-radius:8px;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -347,7 +359,7 @@ footer{font-size:0.85714rem}
 </div>
 </div>
 </section>
-<nav aria-label="Profile sections"><div><a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#courses">Courses</a><a href="#certifications">Certifications</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></div></nav>
+<nav aria-label="Profile sections"><div><a href="#about">About</a><a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#awards">Awards</a><a href="#courses">Courses</a><a href="#certifications">Certifications</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></div></nav>
 <section id="news">
 <h2>News &amp; Updates</h2>
 <div class="years" role="group" aria-label="Filter news by year"><button aria-pressed="true" data-year="2026">2026</button><button aria-pressed="false" data-year="2025">2025</button><button aria-pressed="false" data-year="2024">2024</button><button aria-pressed="false" data-year="2023">2023</button><button aria-pressed="false" data-year="Earlier">Earlier</button></div>
@@ -375,6 +387,48 @@ footer{font-size:0.85714rem}
 <div class="paper" aria-hidden="true"><svg viewBox="0 0 100 112" width="76" height="90" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4H68L86 22V108H15Z M68 4V23H86M25 32H74M25 40H58M25 78H75M25 86H75M25 94H59"/><path d="M25 69L37 61L47 64L59 50L74 55" stroke="var(--chart-primary)" stroke-width="3"/></svg></div>
 <div><h3>Publication details forthcoming</h3><p class="muted">No publications listed yet.</p>
 <div class="links"><span title="Unavailable" aria-disabled="true">Paper</span><span title="Unavailable" aria-disabled="true">PDF</span><span title="Unavailable" aria-disabled="true">DOI</span><span title="Unavailable" aria-disabled="true">Code</span><span title="Unavailable" aria-disabled="true">BibTeX</span></div></div>
+</article>
+</section>
+<section id="projects">
+<h2>Projects</h2>
+<article id="four-wheel-steering">
+<p class="project-meta">Capstone Project · <time datetime="2022-06">June</time> – <time datetime="2022-12">December 2022</time></p>
+<h3>Four Wheel Steering System</h3>
+<p>Hajee Mohammad Danesh Science and Technology University · Mechanical Engineering</p>
+<div class="project-body">
+<div>
+<p>Our eight-member team built a four-wheel steering prototype to explore how steering the rear wheels can help a vehicle make tighter turns and change lanes more smoothly.</p>
+<p>At low speeds, the rear wheels turn opposite to the front wheels. Our project poster reported a <strong>21% reduction in turning radius</strong>, which can make parking and U-turns easier on narrow roads.</p>
+<p>At higher speeds, the rear wheels turn in the same direction as the front wheels to help keep the vehicle stable during lane changes.</p>
+</div>
+<figure>
+<svg viewBox="0 0 300 165" role="img" aria-label="Top view of two steering modes. Both front axles steer right. The rear wheels steer left at low speed and right at high speed.">
+<defs>
+<g id="steering-frame" fill="none" stroke="var(--line)" stroke-width="3">
+<rect x="-27" y="21" width="54" height="126" rx="16"/><path d="M-36 43H36M-36 125H36M0 43V125"/>
+<path d="M0 97V70m-8 8 8-8 8 8" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="steering-tire"><rect x="-8" y="-18" width="16" height="36" rx="4" fill="currentColor"/><path d="M0-11V11" stroke="var(--page)" stroke-width="2"/></g>
+<g id="right-pair"><use href="#steering-tire" transform="translate(-36 0) rotate(26)"/><use href="#steering-tire" transform="translate(36 0) rotate(26)"/></g>
+</defs>
+<path d="M150 16V149" stroke="var(--card-line)"/>
+<g transform="translate(73 0)"><use href="#steering-frame"/><use href="#right-pair" y="43"/><use href="#right-pair" transform="translate(0 125) scale(-1 1)"/></g>
+<g transform="translate(227 0)"><use href="#steering-frame"/><use href="#right-pair" y="43"/><use href="#right-pair" y="125"/></g>
+</svg>
+<figcaption><span><strong>Low speed</strong>Opposite phase</span><span><strong>High speed</strong>Same phase</span></figcaption>
+</figure>
+</div>
+<a class="steering-layout" href="assets/steering-layout.png" target="_blank" rel="noopener">
+<img loading="lazy" width="1920" height="1400" src="assets/steering-layout.png" alt="Conceptual top view of the four-wheel steering system showing the input shaft, bearings, chain, sprockets and steering linkages on the steel frame.">
+View full-size steering diagram ↗</a>
+<p style="margin:10px 0 16px"><a href="assets/four-wheel-steering.pdf" download>Download project summary and diagram (PDF, 2 pages)</a></p>
+<details><summary>Project details and skills</summary>
+<p><strong>Course</strong> · MEE 362 — Instrumentation and Measurement Sessional</p>
+<p><strong>Team</strong> · Team Automobile Engineering</p>
+<p><strong>Submitted to</strong> · Sudipta Paul, Lecturer, Department of Mechanical Engineering</p>
+<p><strong>Components</strong> · Bicycle chain, bearings, iron bars and mild steel pipe</p>
+<p><strong>Skills</strong> · Prototyping, transportation design, project engineering, project management and team leadership</p>
+</details>
 </article>
 </section>
 <section id="education">
