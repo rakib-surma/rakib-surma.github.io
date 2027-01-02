@@ -391,6 +391,39 @@ footer{font-size:0.85714rem}
 </section>
 <section id="projects">
 <h2>Projects</h2>
+<article id="bosch-quality-control" style="padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--card-line)">
+<p class="project-meta">Date: Fall 2026 (<time datetime="2026-09">September</time> – <time datetime="2026-12">December</time>)</p>
+<h3>Automotive Manufacturing Quality Control</h3>
+<p>North South University · BUS511.5 Business Statistics</p>
+<div class="project-body">
+<div>
+<p>What do 6,116 failed inspections tell us about a production line? My teammate and I analyzed 1,048,575 parts from the <a href="https://www.kaggle.com/competitions/bosch-production-line-performance/data">Bosch Production Line Performance dataset</a>. About <strong>6 in every 1,000 parts</strong> failed inspection, well below the 50 per 1,000 we chose as a benchmark for this study.</p>
+<p>We estimated a 95% confidence interval of 0.5687% to 0.5978% and used a one-sided proportion test. Excel’s row limit left 135,172 records out of the analysis. We recommended checking those records and investigating whether failures clustered in particular batches.</p>
+</div>
+<figure>
+<svg viewBox="0 0 340 243" role="img" aria-labelledby="bosch-title bosch-desc" style="font-family:inherit;font-size:15px;font-variant-numeric:tabular-nums">
+<title id="bosch-title">Bosch inspection outcomes and failure rates</title>
+<desc id="bosch-desc">Of 1,048,575 parts, 1,042,459 passed and 6,116 failed. On a common scale, 5.83 failures per thousand were observed against a project benchmark of 50.</desc>
+<g fill="var(--ink)" text-anchor="middle">
+<text x="170" y="20" font-weight="700" font-size="18">1,048,575 parts inspected</text>
+<path d="M170 30V43 M82 56V43H258V56" stroke="currentColor" fill="none" stroke-width="1.8"/>
+<text x="82" y="78" font-weight="700" font-size="19">1,042,459</text><text x="82" y="98">Passed</text>
+<text x="258" y="78" font-weight="700" font-size="19" fill="currentColor">6,116</text><text x="258" y="98">Failed</text>
+</g>
+<path d="M6 113H334" stroke="currentColor" opacity=".35"/>
+<g fill="var(--ink)">
+<text x="6" y="136" font-weight="700">Failures per 1,000 parts</text>
+<text x="6" y="162">Observed</text><text x="334" y="162" text-anchor="end" font-weight="700">5.83</text>
+<text x="6" y="211">Project benchmark</text><text x="334" y="211" text-anchor="end" font-weight="700">50.00</text>
+</g>
+<path d="M6 177H334" stroke="currentColor" opacity=".12" stroke-width="12"/>
+<path d="M6 177h38.26" stroke="currentColor" stroke-width="12"/>
+<path d="M6 226H334" stroke="var(--ink)" opacity=".65" stroke-width="12"/>
+</svg>
+</figure>
+</div>
+<p style="display:flex;flex-wrap:wrap;gap:8px 24px"><a href="assets/bosch-slides.pdf">Presentation slides (PDF, 10 slides)</a><a href="assets/bosch-report.pdf">Project report (PDF, 5 pages)</a></p>
+</article>
 <article id="four-wheel-steering">
 <p class="project-meta">Capstone Project · <time datetime="2022-06">June</time> – <time datetime="2022-12">December 2022</time></p>
 <h3>Four Wheel Steering System</h3>
