@@ -43,34 +43,19 @@ header{text-align:center;position:relative;margin-inline:calc(50% - min(49vw - 6
 .theme-toggle{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:white;background:#01162a80}
 .theme-toggle:hover,.theme-toggle[aria-expanded=true]{background:#0c4661}
 .theme-toggle:focus-visible{outline-color:white}
-.appearance-close:hover{background:var(--soft)}
-.theme-toggle svg,.appearance-close svg{display:block;width:20px;height:20px}
-.appearance{position:absolute;right:0;top:100%;width:min(338px,100vw - 36px);max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px);overflow:auto;overscroll-behavior:contain;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 10px 36px #00152b38;overflow-wrap:anywhere}
+.theme-toggle svg,.appearance svg{display:block;width:20px;height:20px}
+.appearance{position:absolute;right:0;top:100%;width:min(172px,100vw - 36px);max-height:calc(100vh - 88px);max-height:calc(100dvh - 88px);overflow:auto;overscroll-behavior:contain;padding:8px;border:1px solid var(--border);border-radius:14px;background:var(--surface);color:var(--ink);box-shadow:0 10px 36px #00152b38;overflow-wrap:anywhere}
 .appearance::before{content:"";display:block;position:absolute;top:0;right:14px;width:16px;height:3px;background:var(--blue);border-radius:0 0 3px 3px}
-.appearance h2{margin:0;font-size:1.45rem}
-.appearance h3{margin:0 0 10px;font-size:1.15rem}
-.appearance-close{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:inherit;margin:-6px -6px -6px 0}
-.appearance-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.appearance fieldset{min-width:0;border:none;margin:11px 0;padding:0}
-.appearance legend,.appearance label{font-weight:700;padding:0}
-.appearance p{color:var(--text);margin:3px 0 0;font-size:.95rem}
-.mode-options{display:flex;gap:7px;margin-top:13px}
-.mode-options label{min-width:0;position:relative;flex:1;cursor:pointer}
-.mode-options input{position:absolute;opacity:0}
-.mode-options span{font-size:min(1rem,4.6vw);display:grid;place-items:center;gap:6px;border:1px solid var(--border);border-radius:10px;padding:12px 0}
-.mode-options svg{width:21px;height:21px}
-.mode-options input:checked+span{color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px;border-color:currentColor}
-.mode-options input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
-.appearance .advanced{border-top:1px solid var(--card-line);padding-top:13px}
-.appearance output{font-weight:700;color:var(--blue)}
-#base-size{display:block;width:100%;height:36px;margin:0 0 12px;cursor:pointer;accent-color:var(--blue)}
-#reduce-motion{appearance:none;flex:none;width:44px;height:26px;padding:3px;border-radius:20px;background:var(--gray);cursor:pointer;margin:0}
-#reduce-motion:checked{background:var(--blue)}
-#reduce-motion:before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:var(--page)}
-#reduce-motion:checked:before{margin-left:auto}
-.appearance .controls{border-top:1px solid var(--card-line);margin-top:13px;padding-top:12px}
-.appearance .controls button{min-height:42px;font-weight:700}
-.appearance .done{padding:8px 22px;border-radius:24px;background:var(--ink);color:var(--page)}
+.setting-icons{display:flex;gap:4px}
+.setting-icons label,.setting-icons button{position:relative;flex:1;min-width:0;cursor:pointer;color:inherit}
+.setting-icons span,.setting-icons button{display:grid;place-items:center;height:40px;border-radius:9px}
+.setting-icons input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.setting-icons label:hover span,.setting-icons button:hover{background:var(--soft)}
+.setting-icons input:checked+span{color:var(--blue);background:var(--soft);box-shadow:inset 0 0 0 1px}
+.setting-icons input:focus-visible+span{outline:2px solid var(--blue);outline-offset:1px}
+.setting-icons input:disabled{cursor:default}
+.size-row{display:flex;align-items:center;gap:10px;margin:5px 0;padding:0 8px;border-block:1px solid var(--card-line)}
+#base-size{flex:1;min-width:0;height:38px;margin:0;cursor:pointer;accent-color:var(--blue)}
 :root[data-motion=reduce] *,:root[data-motion=reduce] *::before,:root[data-motion=reduce] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.appearance-anchor{display:none}}
@@ -313,24 +298,20 @@ footer{font-size:0.85714rem}
 <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Appearance" aria-haspopup="dialog" aria-controls="appearance" aria-expanded="false">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/><path fill="currentColor" stroke="none" d="M12 7a5 5 0 0 0 0 10Z"/></svg>
 </button>
-<div hidden role="dialog" class="appearance" id="appearance" aria-labelledby="appearance-title">
+<div hidden role="dialog" class="appearance" id="appearance" aria-label="Appearance">
 <form>
-<div class="appearance-row"><h2 id="appearance-title">Appearance</h2>
-<button class="appearance-close" aria-label="Close appearance settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-<fieldset aria-describedby="color-help"><legend>Color mode</legend>
-<p id="color-help">Use light or dark colors, or follow your system settings.</p>
-<div class="mode-options">
-<label><input type="radio" name="mode" value="system"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3M8 20h8"/></svg>System</span></label>
-<label><input type="radio" name="mode" value="light"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>Light</span></label>
-<label><input type="radio" name="mode" value="dark"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg>Dark</span></label>
-</div></fieldset>
-<div class="advanced"><h3>Advanced</h3>
-<div class="appearance-row"><label for="base-size">Base text size</label><output for="base-size" id="size-value"></output></div>
-<input type="range" id="base-size" min="12" max="20" step="1" value="14">
-<div class="appearance-row"><div><label for="reduce-motion">Reduce motion</label><p id="motion-help">Reduce animations and transitions.</p></div>
-<input type="checkbox" role="switch" id="reduce-motion" aria-describedby="motion-help"></div>
+<div class="setting-icons" role="radiogroup" aria-label="Color mode">
+<label title="System"><input aria-label="System" type="radio" name="mode" value="system"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v3M8 20h8"/></svg></span></label>
+<label title="Light"><input aria-label="Light" type="radio" name="mode" value="light"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg></span></label>
+<label title="Dark"><input aria-label="Dark" type="radio" name="mode" value="dark"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" aria-hidden="true"><path d="M21 13a9 9 0 0 1-10-10 9 9 0 1 0 10 10Z"/></svg></span></label>
 </div>
-<div class="appearance-row controls"><button type="button" id="reset-appearance">Reset to defaults</button><button class="done">Done</button></div>
+<label class="size-row" title="Base text size"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V4h12v3M9 4v16M6 20h6M19 4v16m-3-13 3-3 3 3m-6 10 3 3 3-3"/></svg>
+<input type="range" id="base-size" aria-label="Base text size" min="12" max="20" step="1" value="14"></label>
+<div class="setting-icons">
+<label title="Reduce motion"><input type="checkbox" role="switch" id="reduce-motion" aria-label="Reduce motion"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h5M1 12h6M2 16h5M10 12a6 6 0 1 0 12 0 6 6 0 1 0-12 0M14.5 10v4m3-4v4"/></svg></span></label>
+<button type="button" id="reset-appearance" aria-label="Reset to defaults" title="Reset to defaults"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg></button>
+<button type="submit" aria-label="Done" title="Done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></button>
+</div>
 </form>
 </div>
 </div>
@@ -973,13 +954,13 @@ document.querySelectorAll('[data-year]').forEach(button=>button.onclick=()=>{
  function syncMotion(){
    reduce.checked=systemMotion.matches||root.dataset.motion==='reduce'
    reduce.disabled=systemMotion.matches
-   $('motion-help').textContent=systemMotion.matches?'Enabled by your system settings.':'Reduce animations and transitions.'
+   reduce.parentElement.title=systemMotion.matches?'Reduce motion enabled by your system':'Reduce motion'
  }
  function render(){
    mode.value=root.dataset.theme
    size.value=root.dataset.size
    root.style.fontSize=(Number(size.value)/16*100)+'%'
-   $('size-value').value=size.value+' px'
+   size.parentElement.title='Base text size: '+size.value+' px'
    size.setAttribute('aria-valuetext',size.value+' pixels')
    syncTheme()
    syncMotion()
